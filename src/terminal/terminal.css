@@ -1,0 +1,25 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--term-bg, #000); }
+#term { position: absolute; inset: 4px 2px 4px 6px; }
+.xterm .xterm-viewport { scrollbar-width: thin; }
+.xterm-viewport::-webkit-scrollbar { width: 10px; }
+.xterm-viewport::-webkit-scrollbar-thumb { background: rgba(160, 160, 160, 0.35); border-radius: 5px; }
+
+body.flash { animation: flash 0.15s; }
+@keyframes flash { 50% { filter: invert(1); } }
+
+#log { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
+#log[hidden] { display: none; }
+.log-box {
+  width: min(720px, calc(100% - 32px)); max-height: calc(100% - 40px); display: flex; flex-direction: column;
+  background: #f4f4f4; color: #1d1d1f; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  font: 13px -apple-system, sans-serif;
+}
+.log-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-weight: 600; }
+.log-foot { padding: 8px 12px; text-align: right; }
+#logText { margin: 0 12px; padding: 8px; flex: 1; overflow: auto; background: #fff; border: 1px solid #ccc; border-radius: 4px; font: 11px Menlo, monospace; user-select: text; white-space: pre-wrap; }
+.log-box button { font: inherit; padding: 2px 12px; border-radius: 5px; border: 1px solid #bbb; background: #fff; }
+@media (prefers-color-scheme: dark) {
+  .log-box { background: #2c2c2e; color: #eee; }
+  #logText { background: #1c1c1e; border-color: #444; color: #ddd; }
+  .log-box button { background: #3a3a3c; color: #eee; border-color: #555; }
+}

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>MacPuTTY Configuration</title>
+<link rel="stylesheet" href="config.css">
+</head>
+<body>
+<div class="main">
+  <nav class="tree" id="tree">
+    <div class="tree-title">Category:</div>
+    <ul>
+      <li data-p="session" class="sel">Session</li>
+      <li data-p="logging" class="l2">Logging</li>
+      <li data-p="terminal">Terminal</li>
+      <li data-p="keyboard" class="l2">Keyboard</li>
+      <li data-p="window">Window</li>
+      <li data-p="appearance" class="l2">Appearance</li>
+      <li data-p="behaviour" class="l2">Behaviour</li>
+      <li data-p="colours" class="l2">Colours</li>
+      <li data-p="connection">Connection</li>
+      <li data-p="data" class="l2">Data</li>
+      <li data-p="ssh" class="l2">SSH</li>
+      <li data-p="auth" class="l3">Auth</li>
+      <li data-p="tunnels" class="l3">Tunnels</li>
+      <li data-p="serial" class="l2">Serial</li>
+    </ul>
+  </nav>
+
+  <form class="panels" id="form" autocomplete="off" onsubmit="return false">
+    <!-- SESSION -->
+    <section data-panel="session">
+      <h1>Basic options for your MacPuTTY session</h1>
+      <fieldset>
+        <legend>Specify the destination you want to connect to</legend>
+        <div class="row net-only">
+          <label class="grow">Host Name (or IP address)<input type="text" data-key="host" id="host" spellcheck="false"></label>
+          <label class="port">Port<input type="number" data-key="port" min="1" max="65535"></label>
+        </div>
+        <div class="row serial-only">
+          <label class="grow">Serial line<input type="text" data-key="serialLine" list="serialPorts" spellcheck="false"></label>
+          <label class="port">Speed<input type="number" data-key="baudRate"></label>
+        </div>
+        <div class="caption">Connection type:</div>
+        <div class="radios">
+          <label><input type="radio" name="protocol" value="ssh"> SSH</label>
+          <label><input type="radio" name="protocol" value="serial"> Serial</label>
+          <label><input type="radio" name="protocol" value="telnet"> Telnet</label>
+          <label><input type="radio" name="protocol" value="raw"> Raw</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Load, save or delete a stored session</legend>
+        <label>Saved Sessions<input type="text" id="sessName" spellcheck="false"></label>
+        <div class="row">
+          <select id="sessList" size="7" class="grow"></select>
+          <div class="btncol">
+            <button type="button" id="load">Load</button>
+            <button type="button" id="save">Save</button>
+            <button type="button" id="delete">Delete</button>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Close window on exit:</legend>
+        <div class="radios">
+          <label><input type="radio" name="closeOnExit" value="always"> Always</label>
+          <label><input type="radio" name="closeOnExit" value="never"> Never</label>
+          <label><input type="radio" name="closeOnExit" value="clean"> Only on clean exit</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- LOGGING -->
+    <section data-panel="logging" hidden>
+      <h1>Options controlling session logging</h1>
+      <fieldset>
+        <legend>Session logging:</legend>
+        <div class="radios vertical">
+          <label><input type="radio" name="logType" value="none"> None</label>
+          <label><input type="radio" name="logType" value="printable"> Printable output (testo pulito, senza codici colore)</label>
+          <label><input type="radio" name="logType" value="all"> All session output (grezzo, con sequenze di escape)</label>
+          <label><input type="radio" name="logType" value="events"> Event Log (eventi di connessione)</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Log file name:</legend>
+        <div class="row">
+          <input type="text" data-key="logFile" class="grow mono" spellcheck="false">
+          <button type="button" id="browseLog">Browse...</button>
+        </div>
+        <div class="hint">(Log file name can contain &amp;Y, &amp;M, &amp;D for date, &amp;T for time, &amp;H for host name, and &amp;P for port number)</div>
+        <div class="hint" id="logPreview"></div>
+      </fieldset>
+      <fieldset>
+        <legend>What to do if the log file already exists:</legend>
+        <div class="radios vertical">
+          <label><input type="radio" name="logExisting" value="overwrite"> Always overwrite it</label>
+          <label><input type="radio" name="logExisting" value="append"> Always append to the end of it</label>
+          <label><input type="radio" name="logExisting" value="ask"> Ask the user every time</label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="logFlush"> Flush log file frequently</label>
+      </fieldset>
+    </section>
+
+    <!-- TERMINAL -->
+    <section data-panel="terminal" hidden>
+      <h1>Options controlling the terminal emulation</h1>
+      <fieldset>
+        <legend>Set various terminal options</legend>
+        <label class="check"><input type="checkbox" data-key="autoWrap"> Auto wrap mode initially on</label>
+      </fieldset>
+      <fieldset>
+        <legend>Line discipline options</legend>
+        <div class="caption">Local echo:</div>
+        <div class="radios">
+          <label><input type="radio" name="localEcho" value="auto"> Auto</label>
+          <label><input type="radio" name="localEcho" value="on"> Force on</label>
+          <label><input type="radio" name="localEcho" value="off"> Force off</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Set the style of bell</legend>
+        <div class="radios vertical">
+          <label><input type="radio" name="bell" value="none"> None (bell disabled)</label>
+          <label><input type="radio" name="bell" value="system"> Make default system alert sound</label>
+          <label><input type="radio" name="bell" value="visual"> Visual bell (flash window)</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section data-panel="keyboard" hidden>
+      <h1>Options controlling the effects of keys</h1>
+      <fieldset>
+        <legend>Change the sequences sent by:</legend>
+        <div class="caption">The Backspace key</div>
+        <div class="radios">
+          <label><input type="radio" name="backspace" value="ctrlh"> Control-H</label>
+          <label><input type="radio" name="backspace" value="del"> Control-? (127)</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- WINDOW -->
+    <section data-panel="window" hidden>
+      <h1>Options controlling MacPuTTY's window</h1>
+      <fieldset>
+        <legend>Set the size of the window</legend>
+        <div class="row">
+          <label class="port">Columns<input type="number" data-key="cols" min="20" max="500"></label>
+          <label class="port">Rows<input type="number" data-key="rows" min="5" max="300"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Control the scrollback in the window</legend>
+        <label class="port">Lines of scrollback<input type="number" data-key="scrollback" min="0" max="1000000"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Adjust the behaviour of the window title</legend>
+        <label>Window title (vuoto = automatico)<input type="text" data-key="title"></label>
+      </fieldset>
+    </section>
+
+    <section data-panel="appearance" hidden>
+      <h1>Configure the appearance of MacPuTTY's window</h1>
+      <fieldset>
+        <legend>Font settings</legend>
+        <div class="row">
+          <label class="grow">Font<select data-key="fontFamily">
+            <option>Menlo</option><option>Monaco</option><option>SF Mono</option><option>Courier New</option>
+            <option>Andale Mono</option><option>JetBrains Mono</option><option>Fira Code</option><option>Consolas</option>
+          </select></label>
+          <label class="port">Size<input type="number" data-key="fontSize" min="6" max="48"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Adjust the use of the cursor</legend>
+        <div class="caption">Cursor appearance:</div>
+        <div class="radios">
+          <label><input type="radio" name="cursorStyle" value="block"> Block</label>
+          <label><input type="radio" name="cursorStyle" value="underline"> Underline</label>
+          <label><input type="radio" name="cursorStyle" value="bar"> Vertical line</label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="cursorBlink"> Cursor blinks</label>
+      </fieldset>
+    </section>
+
+    <section data-panel="behaviour" hidden>
+      <h1>Configure the behaviour of MacPuTTY's window</h1>
+      <fieldset>
+        <legend>Adjust the behaviour of the window</legend>
+        <label class="check"><input type="checkbox" data-key="warnOnClose"> Warn before closing window</label>
+        <label class="check"><input type="checkbox" data-key="copyOnSelect"> Copy selected text to clipboard automatically</label>
+        <label class="check"><input type="checkbox" data-key="rightClickPaste"> Right mouse button pastes (Ctrl+click for menu)</label>
+      </fieldset>
+    </section>
+
+    <section data-panel="colours" hidden>
+      <h1>Options controlling use of colours</h1>
+      <fieldset>
+        <legend>Adjust the precise colours MacPuTTY displays</legend>
+        <label class="color"><input type="color" data-key="foreground"> Default Foreground</label>
+        <label class="color"><input type="color" data-key="background"> Default Background</label>
+        <label class="color"><input type="color" data-key="cursorColor"> Cursor Colour</label>
+        <div class="preview" id="colourPreview">user@host:~$ <span>ls -la</span><b> </b></div>
+      </fieldset>
+    </section>
+
+    <!-- CONNECTION -->
+    <section data-panel="connection" hidden>
+      <h1>Options controlling the connection</h1>
+      <fieldset>
+        <legend>Sending of null packets to keep session active</legend>
+        <label class="port wide">Seconds between keepalives (0 to turn off)<input type="number" data-key="keepalive" min="0"></label>
+      </fieldset>
+    </section>
+
+    <section data-panel="data" hidden>
+      <h1>Data to send to the server</h1>
+      <fieldset>
+        <legend>Login details</legend>
+        <label>Auto-login username<input type="text" data-key="username" spellcheck="false"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Terminal details</legend>
+        <label>Terminal-type string<input type="text" data-key="termType" spellcheck="false"></label>
+      </fieldset>
+    </section>
+
+    <section data-panel="ssh" hidden>
+      <h1>Options controlling SSH connections</h1>
+      <fieldset>
+        <legend>Data to send to the server</legend>
+        <label>Remote command (vuoto = shell)<input type="text" data-key="remoteCommand" spellcheck="false"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Protocol options</legend>
+        <label class="check"><input type="checkbox" data-key="compression"> Enable compression</label>
+      </fieldset>
+    </section>
+
+    <section data-panel="auth" hidden>
+      <h1>Options controlling SSH authentication</h1>
+      <fieldset>
+        <legend>Authentication methods</legend>
+        <label class="check"><input type="checkbox" data-key="useAgent"> Attempt authentication using SSH agent</label>
+        <label class="check"><input type="checkbox" data-key="tryKeyboard"> Attempt "keyboard-interactive" auth</label>
+        <label class="check"><input type="checkbox" data-key="agentForwarding"> Allow agent forwarding</label>
+      </fieldset>
+      <fieldset>
+        <legend>Private key file for authentication</legend>
+        <div class="row">
+          <input type="text" data-key="keyFile" class="grow" spellcheck="false" placeholder="~/.ssh/id_ed25519 oppure file .ppk">
+          <button type="button" id="browseKey">Browse...</button>
+        </div>
+        <div class="hint">Supporta chiavi OpenSSH, PEM e PuTTY .ppk.</div>
+      </fieldset>
+    </section>
+
+    <section data-panel="tunnels" hidden>
+      <h1>Options controlling SSH port forwarding</h1>
+      <fieldset>
+        <legend>Port forwarding</legend>
+        <div class="caption">Forwarded ports:</div>
+        <div class="row">
+          <select id="tunnelList" size="5" class="grow mono"></select>
+          <div class="btncol"><button type="button" id="tunnelRemove">Remove</button></div>
+        </div>
+        <div class="caption">Add new forwarded port:</div>
+        <div class="row">
+          <label class="port">Source port<input type="number" id="tSrc" min="1" max="65535"></label>
+          <label class="grow">Destination<input type="text" id="tDest" placeholder="host:porta" spellcheck="false"></label>
+          <button type="button" id="tunnelAdd" class="align-end">Add</button>
+        </div>
+        <div class="radios">
+          <label><input type="radio" name="tType" value="L" checked> Local</label>
+          <label><input type="radio" name="tType" value="R"> Remote</label>
+          <label><input type="radio" name="tType" value="D"> Dynamic</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section data-panel="serial" hidden>
+      <h1>Options controlling local serial lines</h1>
+      <fieldset>
+        <legend>Select a serial line</legend>
+        <label>Serial line to connect to<input type="text" data-key="serialLine" list="serialPorts" spellcheck="false"></label>
+        <datalist id="serialPorts"></datalist>
+      </fieldset>
+      <fieldset>
+        <legend>Configure the serial line</legend>
+        <div class="grid2">
+          <label>Speed (baud)<input type="number" data-key="baudRate"></label>
+          <label>Data bits<select data-key="dataBits"><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+          <label>Stop bits<select data-key="stopBits"><option>1</option><option>1.5</option><option>2</option></select></label>
+          <label>Parity<select data-key="parity"><option value="none">None</option><option value="odd">Odd</option><option value="even">Even</option><option value="mark">Mark</option><option value="space">Space</option></select></label>
+          <label>Flow control<select data-key="flowControl"><option value="none">None</option><option value="xonxoff">XON/XOFF</option><option value="rtscts">RTS/CTS</option></select></label>
+        </div>
+      </fieldset>
+    </section>
+  </form>
+</div>
+
+<footer>
+  <button type="button" id="about">About</button>
+  <span class="spacer"></span>
+  <button type="button" id="cancel">Cancel</button>
+  <button type="button" id="open" class="default">Open</button>
+</footer>
+<script src="config.js"></script>
+</body>
+</html>
