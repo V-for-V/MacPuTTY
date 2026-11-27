@@ -61,4 +61,4 @@ npx electron test/e2e.js
 
 ## License
 
-[MIT](LICENSE). PuTTY attribution is included in the license file.
+[MIT](LICENSE). PuTTY attribution is in [NOTICE](NOTICE).

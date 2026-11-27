@@ -1,0 +1,7 @@
+MacPuTTY is an independent project inspired by PuTTY and is not affiliated
+with it. It does not include PuTTY source code, but its configuration layout
+and some user-facing messages follow PuTTY's.
+
+PuTTY is copyright 1997-2026 Simon Tatham and contributors and is distributed
+under the MIT licence:
+https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html

@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-MacPuTTY is an independent project inspired by PuTTY. It does not include
-PuTTY source code, but its configuration layout and some user-facing messages
-follow PuTTY's. PuTTY is copyright 1997-2026 Simon Tatham and contributors and
-is distributed under the MIT licence: https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html
